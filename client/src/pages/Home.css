@@ -1,0 +1,39 @@
+/* ========================================
+   Home Page Styles
+   ======================================== */
+
+.home-page {
+    width: 100%;
+}
+
+.hero-section {
+    width: 100%;
+}
+
+.home-heading {
+    padding: var(--spacing-xxl) 0;
+}
+
+.home-heading h1 {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.home-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-gray);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .home-heading h1 {
+        font-size: 2rem;
+    }
+
+    .home-subtitle {
+        font-size: 1rem;
+        padding: 0 var(--spacing-md);
+    }
+}
