@@ -1,9 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import './Carousel.css';
 
+
 const Carousel = ({ slides }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+    const API_BASE = process.env.REACT_APP_API_BASE_URL;
+
 
     const nextSlide = useCallback(() => {
         setCurrentIndex((prevIndex) =>
@@ -27,7 +30,7 @@ const Carousel = ({ slides }) => {
 
         const interval = setInterval(() => {
             nextSlide();
-        }, 3000);
+        }, 6000);
 
         return () => clearInterval(interval);
     }, [isAutoPlaying, slides.length, nextSlide]);
@@ -66,13 +69,13 @@ const Carousel = ({ slides }) => {
                                 </div>
                             </div>
                         ) : (
-                            <img src={slide.image_url} alt={slide.title || `Slide ${index + 1}`} />
+                            <img src={`${API_BASE}${slide.image_url}`} alt={slide.title || `Slide ${index + 1}`} />
                         )}
-                        {slide.title && !slide.image_url.startsWith('/api/placeholder') && (
+                        {/* {slide.title && !slide.image_url.startsWith('/api/placeholder') && (
                             <div className="slide-caption">
                                 <h3>{slide.title}</h3>
                             </div>
-                        )}
+                        )} */}
                     </div>
                 ))}
             </div>

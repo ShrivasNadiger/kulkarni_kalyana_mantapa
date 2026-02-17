@@ -18,6 +18,11 @@ load_dotenv()
 UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
+ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets")
+os.makedirs(ASSETS_DIR, exist_ok=True)
+
+
+
 
 async def seed_initial_data():
     """Seed placeholder data on first run"""
@@ -167,7 +172,7 @@ app.add_middleware(
 
 # Mount static files for uploads
 app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
-
+app.mount("/assets", StaticFiles(directory=ASSETS_DIR), name="assets")
 # Include routers
 app.include_router(slides.router)
 app.include_router(about.router)
